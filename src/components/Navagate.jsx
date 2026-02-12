@@ -1,30 +1,59 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import pic from '../assets/OIP.webp'
-import {  NavLink, useNavigate } from 'react-router-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
 
 const Navagate = () => {
-    const nava = useNavigate()
+  const navigate = useNavigate()
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 50) {
+        setScrolled(true);
+      } else {
+        setScrolled(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
   return (
-    <div className='navagate'>
-        <img src={pic}alt='LOGO' onClick={()=>nava('/')}/>
-        <ul>
-            <NavLink to='/'><li>Home</li></NavLink>
-             <NavLink to='/About'><li>About</li></NavLink>
-            
-             <NavLink to='/Contxet'><li>Contact</li></NavLink>
-             <NavLink to='/Product'><li>Products</li></NavLink>
-             <NavLink to='/Jobs'><li>Jobs</li></NavLink>
-        </ul>
-        <ul>
-            <NavLink to='/Login'> <li>Login</li></NavLink>
-             <NavLink to ='/Register'> <li>Register</li></NavLink>
+    <nav className={`navagate ${scrolled ? 'scrolled' : ''}`}>
+      <div className="logo-container" onClick={() => navigate('/')}>
+        <img src={pic} alt="BMW Logo" />
+      </div>
 
-        </ul>
-       {/* <button onClick={()=>nava('/About')}>login</button>
-        <button onClick={()=>nava('/Register')}>register</button>  */}
-         <button onClick={()=>nava('/')}>get start</button>
+      <ul className="nav-links">
+        <li className="nav-item">
+          <NavLink to='/' className={({ isActive }) => isActive ? "active" : ""}>Home</NavLink>
+        </li>
+        <li className="nav-item">
+          <NavLink to='/Product' className={({ isActive }) => isActive ? "active" : ""}>Models</NavLink>
+        </li>
+        <li className="nav-item">
+          <NavLink to='/About' className={({ isActive }) => isActive ? "active" : ""}>Innovation</NavLink>
+        </li>
+        <li className="nav-item">
+          <NavLink to='/Contxet' className={({ isActive }) => isActive ? "active" : ""}>Contact</NavLink>
+        </li>
+        <li className="nav-item">
+          <NavLink to='/Jobs' className={({ isActive }) => isActive ? "active" : ""}>Careers</NavLink>
+        </li>
+      </ul>
 
-    </div>
+      <div className="nav-right">
+        <div className="auth-links">
+          <NavLink to='/Login'>Login</NavLink>
+          <span className="separator">|</span>
+          <NavLink to='/Register'>Register</NavLink>
+        </div>
+        <button className="cta-btn" onClick={() => navigate('/')}>Find Your BMW</button>
+      </div>
+    </nav>
   )
 }
 
